@@ -420,11 +420,12 @@ class File_open_class {
 	 * check if url has url params, for example: https://viliusle.github.io/miniPaint/?image=http://i.imgur.com/ATda8Ae.jpg
 	 */
 	maybe_file_open_url_handler() {
-		var _this = this;
 		var url_params = this.Helper.get_url_parameters();
 
-		if (url_params.image != undefined) {
-			this.open_resource(url_params.image);
+		// Support both legacy "image" param and alternative "imageUrl"
+		const resource = url_params.image || url_params.imageUrl;
+		if (resource != undefined) {
+			this.open_resource(resource);
 		}
 	}
 
